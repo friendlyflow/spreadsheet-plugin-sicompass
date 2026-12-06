@@ -19,7 +19,7 @@ path = "src/main.rs"
 
 [dependencies]
 # The plugin kit (`plugin`), the FFON model and `.ff` files (`ff`), from crates.io.
-sicompass-sdk = { version = "0.9.18", default-features = false, features = ["plugin"] }
+sicompass-sdk = { version = "0.9.19", default-features = false, features = ["plugin"] }
 # Folders and files in the order people count, case ignored.
 natord = "1"
 # Reading .ods, .xlsx and .xls, read-only. Pure Rust.
