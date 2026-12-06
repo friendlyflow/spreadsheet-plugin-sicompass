@@ -1,0 +1,23 @@
+{
+  "name": "spreadsheet",
+  "displayName": "spreadsheet",
+  "type": "process",
+  "entry": "plugin",
+  "version": "0.1.0",
+  "minAppVersion": "0.2.10",
+  "description": "spreadsheet-description",
+  "markup": true,
+  "settings": [
+    {
+      "type": "text",
+      "label": "spreadsheet-setting-path",
+      "key": "spreadsheetPath",
+      "default": "~"
+    }
+  ],
+  "permissions": {
+    "filesystem": [
+      "/"
+    ]
+  }
+}
