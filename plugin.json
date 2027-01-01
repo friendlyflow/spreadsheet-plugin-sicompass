@@ -3,8 +3,8 @@
   "displayName": "spreadsheet",
   "type": "process",
   "entry": "plugin",
-  "version": "0.1.0",
-  "minAppVersion": "0.2.12",
+  "version": "0.1.1",
+  "minAppVersion": "0.2.16",
   "description": "spreadsheet-description",
   "markup": true,
   "settings": [

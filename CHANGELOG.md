@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - The first row of every level inside a spreadsheet is its meta now (it was called header). It is hidden until you press `m`, and `m` hides it again, also from inside it.
 
