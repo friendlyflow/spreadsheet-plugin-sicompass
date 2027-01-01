@@ -9,7 +9,7 @@ spreadsheet-setting-path = Pfad der Tabellen
 
 spreadsheet-sheet-default = Blatt 1
 
-spreadsheet-ff-header = Kopfzeile
+spreadsheet-ff-meta = Meta
 spreadsheet-ff-sha256 = sha256: { $hash }
 
 spreadsheet-folder-missing = der Ordner { $path } kann nicht gelesen werden: { $err }
@@ -54,7 +54,7 @@ spreadsheet-op-trash = { $file } löschen
 spreadsheet-op-add-comment = Kommentar hinzufügen
 spreadsheet-op-remove-comment = Kommentar entfernen
 
-spreadsheet-tutorial = Tabelle, aus dem Store: sie geht durch Ihre Ordner wie der Texteditor, ab der Einstellung Pfad der Tabellen (anfangs Ihr persönlicher Ordner), und listet nur Ordner und Tabellen. Strg+A oder Strg+I und ein Name: eine neue Tabelle, name.ff, mit einem Blatt. Ein Name, der mit einem Doppelpunkt endet, legt einen Ordner an. i benennt um, und Strg+D legt eine Datei in den Papierkorb. Rechts öffnet eine Tabelle als Baum, wie eine .ff-Datei im Texteditor: jede Ebene beginnt mit einer Kopfzeile, dann kommen die Blätter, in einem Blatt die Spalten A:, B: und so weiter, und in einer Spalte ihre Zellen von oben nach unten.
+spreadsheet-tutorial = Tabelle, aus dem Store: sie geht durch Ihre Ordner wie der Texteditor, ab der Einstellung Pfad der Tabellen (anfangs Ihr persönlicher Ordner), und listet nur Ordner und Tabellen. Strg+A oder Strg+I und ein Name: eine neue Tabelle, name.ff, mit einem Blatt. Ein Name, der mit einem Doppelpunkt endet, legt einen Ordner an. i benennt um, und Strg+D legt eine Datei in den Papierkorb. Rechts öffnet eine Tabelle als Baum, wie eine .ff-Datei im Texteditor: jede Ebene hat ein Meta, eine erste Zeile, die m zeigt und verbirgt, dann kommen die Blätter, in einem Blatt die Spalten A:, B: und so weiter, und in einer Spalte ihre Zellen von oben nach unten.
 spreadsheet-tutorial-2 = i bearbeitet eine Zelle, und eine Formel wird als Text getippt, etwa =SUM(B1:B3). Strg+I und Strg+A fügen vor oder nach der Zeile ein, auf der Sie stehen, und Strg+D löscht sie, auf jeder Ebene, also Zellen, Spalten und Blätter gleich. In der Befehlsliste gibt Kommentar hinzufügen einer Zelle einen Kommentar und setzt Sie hinein, sodass i ihn schreibt. Eine Zelle mit Kommentar öffnet sich mit Rechts, und Kommentar entfernen nimmt ihn weg. Strg+Z macht jede dieser Aktionen rückgängig.
 spreadsheet-tutorial-3 = d: das Raster, das Blatt als Zellen mit ihren Werten gezeichnet, geöffnet auf der Zelle, auf der Sie stehen. Die Pfeiltasten, oder h, j, k und l, bewegen und sagen jede Zelle mit Wert, Formel und Kommentar. Pos1 und Ende gehen zur ersten und letzten Spalte, Strg+Pos1 zu A1, Bild auf und Bild ab um einen Bildschirm. Eingabe geht zurück zur Liste auf diese Zelle, bereit für i, und legt leere Zellen bis zu ihr an, wenn sie hinter dem Ende lag. Escape geht auch zurück, zur nächsten Zelle, die es gibt.
 spreadsheet-tutorial-4 = Eine Formel beginnt mit =. Sie kennt + - * / ^ und %, die Vergleiche, & zum Verbinden von Text, Bereiche wie A1:B3, und SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND, ABS und IF. Ein Fehler erscheint als Code wie #DIV/0! oder #NAME?. Dateien in .ods, .xlsx und .xls öffnen sich auch, schreibgeschützt, und der Befehl als .ff speichern schreibt daneben eine Kopie, die Sie bearbeiten können.

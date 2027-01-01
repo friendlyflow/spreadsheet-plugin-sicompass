@@ -20,21 +20,21 @@ reads. Both lists are in the order people count, so `b9` comes before `b10`.
   the trash. Ctrl+Z brings it back.
 
 Right opens a spreadsheet as a tree, the way the text editor shows any `.ff`
-file. Each level starts with a header row, which opens on the level's SHA-256
-hash. Then come the sheets, in a sheet its columns, and in a column its cells
+file. Each level has a meta, a first row that `m` shows and hides, which opens on
+the level's SHA-256 hash. Then come the sheets, in a sheet its columns, and in a column its cells
 from the top. A row is what was typed, formulas included.
 
 ```
 budget.ff
-  header
+  meta
   budget:              a sheet
-    header
+    meta
     A:                 column A
-      header
+      meta
       Item             A1
       Rent             A2
     B:
-      header
+      meta
       Amount           B1
       900              B2
       =SUM(B2:B2)      B3, a formula, typed as text

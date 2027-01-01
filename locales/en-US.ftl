@@ -13,7 +13,7 @@ spreadsheet-sheet-default = sheet 1
 
 # A level inside a file opens with this row, as in the text editor. It must
 # match no cell's text, so it is never the bare word of a node.
-spreadsheet-ff-header = header
+spreadsheet-ff-meta = meta
 spreadsheet-ff-sha256 = sha256: { $hash }
 
 spreadsheet-folder-missing = the folder { $path } cannot be read: { $err }
@@ -64,7 +64,7 @@ spreadsheet-op-remove-comment = remove comment
 
 # The tutorial's paragraphs about this program, under its programs section:
 # <name>-tutorial, then <name>-tutorial-2 and so on, read until one is missing.
-spreadsheet-tutorial = Spreadsheet, from the Store: it walks your folders the way the text editor does, from the spreadsheet path setting (your home folder at first), and lists folders and spreadsheets only. Ctrl+A or Ctrl+I and a name: a new spreadsheet, name.ff, with one sheet. A name ending in a colon makes a folder. i renames, and Ctrl+D moves a file to the trash. Right opens a spreadsheet as a tree, like a .ff file in the text editor: each level starts with a header, then come the sheets, in a sheet the columns A:, B: and so on, and in a column its cells from the top.
+spreadsheet-tutorial = Spreadsheet, from the Store: it walks your folders the way the text editor does, from the spreadsheet path setting (your home folder at first), and lists folders and spreadsheets only. Ctrl+A or Ctrl+I and a name: a new spreadsheet, name.ff, with one sheet. A name ending in a colon makes a folder. i renames, and Ctrl+D moves a file to the trash. Right opens a spreadsheet as a tree, like a .ff file in the text editor: each level has a meta, a first row that m shows and hides, then come the sheets, in a sheet the columns A:, B: and so on, and in a column its cells from the top.
 spreadsheet-tutorial-2 = i edits a cell, and a formula is typed as text, such as =SUM(B1:B3). Ctrl+I and Ctrl+A insert before or after the row you are on, and Ctrl+D deletes it, on every level, so cells, columns and sheets alike. In the command list, add comment gives a cell a comment and puts you in it, so i writes it. A cell with a comment opens with Right, and remove comment takes it away. Ctrl+Z undoes each of these.
 spreadsheet-tutorial-3 = d: the grid, the sheet drawn as cells with their values, opened on the cell you stand on. The arrows, or h, j, k and l, move and say each cell with its value, formula and comment. Home and End go to the first and last column, Ctrl+Home to A1, Page Up and Page Down a screen at a time. Enter goes back to the list on that cell, ready for i, and makes empty cells up to it if it was past the end. Escape goes back too, to the nearest cell there is.
 spreadsheet-tutorial-4 = A formula starts with =. It knows + - * / ^ and %, the comparisons, & to join text, ranges such as A1:B3, and SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND, ABS and IF. A mistake shows as an error such as #DIV/0! or #NAME?. Files in .ods, .xlsx and .xls open too, read-only, and the command save as .ff writes a copy beside them that you can edit.

@@ -16,7 +16,7 @@
 //! # Inside a file
 //!
 //! Right goes into a file, shown as a `.ff` tree exactly as the text editor
-//! shows one ([`ff::with_headers`] over [`ff::FfDoc::to_ffon`]): a `header`
+//! shows one ([`ff::with_meta`] over [`ff::FfDoc::to_ffon`]): a `meta`
 //! row with the level's hash, then a row per node, `<input><src=N>…</input>`,
 //! an Obj for a branch. A spreadsheet's tree is sheets, columns in order, and
 //! cells in row order, a cell's first child its comment ([`sheet`]). The rows
@@ -72,9 +72,9 @@ const OP_DELETE: &str = "spreadsheet.delete";
 /// A file or folder moved to the trash, with a snapshot to bring it back.
 const OP_TRASH: &str = "spreadsheet.trash";
 
-/// The `header` row of a level inside a file, where a node's position would
+/// The `meta` row of a level inside a file, where a node's position would
 /// be in [`Spreadsheet::inner`].
-const HEADER: usize = usize::MAX - 1;
+const META: usize = usize::MAX - 1;
 
 /// The grid: which file and sheet it shows, and where its cursor is.
 struct Grid {
@@ -95,7 +95,7 @@ pub struct Spreadsheet {
     /// The file the list is in, if it is in one.
     file: Option<Book>,
     /// Inside the file: the child positions from its root to the node whose
-    /// children the list shows, [`HEADER`] last when it is in a header.
+    /// children the list shows, [`META`] last when it is in a meta.
     inner: Vec<usize>,
     path_str: String,
 
@@ -150,7 +150,7 @@ impl Spreadsheet {
 
     /// The path the app keeps for this tab (`path_is_filesystem`): the folder
     /// or file as a real path, then `@N` for each child position inside the
-    /// file (`@h` for a header). A restored tab walks it back with
+    /// file (`@m` for a meta). A restored tab walks it back with
     /// `set_current_path`, and finds each row through
     /// `fetch_subtree_parent_key`.
     fn sync_path_str(&mut self) {
@@ -159,8 +159,8 @@ impl Spreadsheet {
             None => self.dir.clone(),
         };
         for &pos in &self.inner {
-            path.push(if pos == HEADER {
-                "@h".to_owned()
+            path.push(if pos == META {
+                "@m".to_owned()
             } else {
                 format!("@{pos}")
             });
@@ -204,7 +204,7 @@ impl Spreadsheet {
         let Some(book) = &self.file else {
             return Vec::new();
         };
-        if let Some((&HEADER, owner)) = inner.split_last() {
+        if let Some((&META, owner)) = inner.split_last() {
             let Some(hash) = book.doc.hash_hex(owner) else {
                 return Vec::new();
             };
@@ -220,7 +220,10 @@ impl Spreadsheet {
         // sheet from an office file can hold a column of a million cells, and
         // handing the app every row below this level at every fetch held it up
         // for as long as building them took.
-        let mut rows = vec![FfonElement::new_obj(t("spreadsheet-ff-header", &[]))];
+        let mut rows = vec![FfonElement::new_obj(tags::format_meta(&t(
+            "spreadsheet-ff-meta",
+            &[],
+        )))];
         rows.extend(book.doc.level_to_ffon(inner));
         rows
     }
@@ -262,14 +265,14 @@ impl Spreadsheet {
     }
 
     /// The node path one level below `inner` that `segment` names, the way the
-    /// text editor finds it: the path's own `@N`, the header, a child whose
+    /// text editor finds it: the path's own `@N`, the meta, a child whose
     /// content is the segment, the `<src=N>` the app passes along, or a child
     /// whose content reads the same. A segment that names nothing still takes
     /// a level, so `pop_path` stays in step.
     fn child_path(&self, segment: &str) -> Vec<usize> {
         let mut path = self.inner.clone();
-        if segment == "@h" {
-            path.push(HEADER);
+        if segment == "@m" {
+            path.push(META);
             return path;
         }
         if let Some(pos) = segment.strip_prefix('@').and_then(|p| p.parse().ok()) {
@@ -282,9 +285,9 @@ impl Spreadsheet {
         };
         let inner = tags::extract_input(segment).unwrap_or_else(|| segment.to_owned());
         let clean = tags::strip_display(segment);
-        // The header row has no `<src=N>`: every node does.
-        if tags::extract_src(&inner).is_none() && clean == t("spreadsheet-ff-header", &[]) {
-            path.push(HEADER);
+        // The meta row has no `<src=N>`: every node does.
+        if tags::extract_src(&inner).is_none() && clean == t("spreadsheet-ff-meta", &[]) {
+            path.push(META);
             return path;
         }
         let level = book.doc.node_at(&self.inner);
@@ -308,9 +311,9 @@ impl Spreadsheet {
         path
     }
 
-    /// Inside a file, in a level that holds nodes (not a header).
+    /// Inside a file, in a level that holds nodes (not a meta).
     fn in_nodes(&self) -> bool {
-        self.file.is_some() && self.inner.last() != Some(&HEADER)
+        self.file.is_some() && self.inner.last() != Some(&META)
     }
 
     // ---- Editing a file -------------------------------------------------------
@@ -649,7 +652,7 @@ impl Spreadsheet {
             "spreadsheet-op-add-comment",
         );
         // Into the comment, so `i` writes it. Every level inside a file
-        // starts with its header row.
+        // starts with its meta row.
         if let Some(mut to) = self.indices_to(&file) {
             to.extend(cell.iter().map(|&i| i as u32 + 1));
             to.push(1);
@@ -846,7 +849,7 @@ impl Spreadsheet {
         }
         let Some(g) = &self.grid else { return };
         // The nearest cell there is. Every level inside a file starts with its
-        // header row, so a node's row is its position plus one.
+        // meta row, so a node's row is its position plus one.
         let sheet_node = g.book.sheet(sheet_at);
         let cols = sheet_node.map_or(0, |s| s.children.len());
         let mut tail = vec![sheet_at as u32 + 1];
@@ -1134,9 +1137,9 @@ impl Plugin for Spreadsheet {
     /// which row each step was.
     fn fetch_subtree_parent_key(&mut self) -> Option<String> {
         let (rows, pos) = match (&self.file, self.inner.split_last()) {
-            // Inside a file every level starts with its header row.
+            // Inside a file every level starts with its meta row.
             (Some(_), Some((&last, parent))) => {
-                let row = if last == HEADER { 0 } else { last + 1 };
+                let row = if last == META { 0 } else { last + 1 };
                 (self.file_rows(parent), row)
             }
             (Some(book), None) => {
@@ -1335,8 +1338,8 @@ impl Plugin for Spreadsheet {
             .strip_prefix(&self.root)
             .map_or(0, |rel| rel.components().count());
         let (book, rest) = match &self.file {
-            // Inside the file every level starts with its header row, so a
-            // node's position is its row minus one (a header counts as the
+            // Inside the file every level starts with its meta row, so a
+            // node's position is its row minus one (a meta counts as the
             // first node).
             // The open file, not read again: an office file took as long to
             // read as it did to open.

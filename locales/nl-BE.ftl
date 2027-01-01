@@ -9,7 +9,7 @@ spreadsheet-setting-path = pad van de rekenbladen
 
 spreadsheet-sheet-default = blad 1
 
-spreadsheet-ff-header = kop
+spreadsheet-ff-meta = meta
 spreadsheet-ff-sha256 = sha256: { $hash }
 
 spreadsheet-folder-missing = de map { $path } kan niet gelezen worden: { $err }
@@ -54,7 +54,7 @@ spreadsheet-op-trash = { $file } verwijderen
 spreadsheet-op-add-comment = opmerking toevoegen
 spreadsheet-op-remove-comment = opmerking verwijderen
 
-spreadsheet-tutorial = Rekenblad, uit de Store: het loopt door je mappen zoals de teksteditor, vanaf de instelling pad van de rekenbladen (eerst je thuismap), en toont alleen mappen en rekenbladen. Ctrl+A of Ctrl+I en een naam: een nieuw rekenblad, naam.ff, met één blad. Een naam die eindigt op een dubbelpunt maakt een map. i hernoemt, en Ctrl+D verplaatst een bestand naar de prullenbak. Rechts opent een rekenblad als boom, zoals een .ff-bestand in de teksteditor: elk niveau begint met een kop, dan komen de bladen, in een blad de kolommen A:, B: enzovoort, en in een kolom zijn cellen van boven naar onder.
+spreadsheet-tutorial = Rekenblad, uit de Store: het loopt door je mappen zoals de teksteditor, vanaf de instelling pad van de rekenbladen (eerst je thuismap), en toont alleen mappen en rekenbladen. Ctrl+A of Ctrl+I en een naam: een nieuw rekenblad, naam.ff, met één blad. Een naam die eindigt op een dubbelpunt maakt een map. i hernoemt, en Ctrl+D verplaatst een bestand naar de prullenbak. Rechts opent een rekenblad als boom, zoals een .ff-bestand in de teksteditor: elk niveau heeft een meta, een eerste rij die m toont en verbergt, dan komen de bladen, in een blad de kolommen A:, B: enzovoort, en in een kolom zijn cellen van boven naar onder.
 spreadsheet-tutorial-2 = i bewerkt een cel, en een formule typ je als tekst, zoals =SUM(B1:B3). Ctrl+I en Ctrl+A voegen in voor of na de rij waar je op staat, en Ctrl+D verwijdert ze, op elk niveau, dus cellen, kolommen en bladen gelijk. In de lijst met commando's geeft opmerking toevoegen een cel een opmerking en zet je erin, zodat i ze schrijft. Een cel met een opmerking open je met Rechts, en opmerking verwijderen haalt ze weg. Ctrl+Z maakt elk hiervan ongedaan.
 spreadsheet-tutorial-3 = d: het raster, het blad getekend als cellen met hun waarden, geopend op de cel waar je op staat. De pijltjes, of h, j, k en l, bewegen en zeggen elke cel met haar waarde, formule en opmerking. Home en End gaan naar de eerste en laatste kolom, Ctrl+Home naar A1, Page Up en Page Down een scherm tegelijk. Enter gaat terug naar de lijst op die cel, klaar voor i, en maakt lege cellen tot daar als ze voorbij het einde lag. Escape gaat ook terug, naar de dichtste cel die er is.
 spreadsheet-tutorial-4 = Een formule begint met =. Ze kent + - * / ^ en %, de vergelijkingen, & om tekst samen te voegen, bereiken zoals A1:B3, en SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND, ABS en IF. Een fout toont als een foutcode zoals #DIV/0! of #NAME?. Bestanden in .ods, .xlsx en .xls openen ook, alleen-lezen, en het commando bewaar als .ff schrijft er een kopie naast die je kan bewerken.

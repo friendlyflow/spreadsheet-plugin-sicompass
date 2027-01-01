@@ -258,23 +258,26 @@ fn a_file_shows_its_tree_as_the_text_editor_does() {
     let (_dir, mut s) = setup();
     right(&mut s, "a.ff");
     let doc = ff::FfDoc::new(budget());
-    // One level: the header, then the rows the text editor shows, each branch
+    // One level: the meta, then the rows the text editor shows, each branch
     // closed until it is opened.
-    let mut expected = vec![FfonElement::new_obj("header")];
+    let mut expected = vec![FfonElement::new_obj("<meta>meta")];
     expected.extend(doc.level_to_ffon(&[]));
     assert_eq!(s.fetch(), expected);
-    assert_eq!(rows(&mut s), ["header", "<input><src=0>budget:</input>"]);
+    assert_eq!(
+        rows(&mut s),
+        ["<meta>meta", "<input><src=0>budget:</input>"]
+    );
     let FfonElement::Obj(sheet) = &s.fetch()[1] else {
         panic!("a sheet is a branch");
     };
     assert!(sheet.children.is_empty(), "fetched when opened, not before");
 
     right(&mut s, "budget:");
-    assert_eq!(shown(&mut s), ["header", "A:", "B:"]);
+    assert_eq!(shown(&mut s), ["meta", "A:", "B:"]);
     right(&mut s, "B:");
     assert_eq!(
         shown(&mut s),
-        ["header", "Amount", "900", "250", "=SUM(B2:B3)"],
+        ["meta", "Amount", "900", "250", "=SUM(B2:B3)"],
         "what was typed, no values"
     );
     let elems = s.fetch();
@@ -285,20 +288,20 @@ fn a_file_shows_its_tree_as_the_text_editor_does() {
         s.root.join("a.ff").join("@0").join("@1").to_string_lossy()
     );
     right(&mut s, "900");
-    assert_eq!(shown(&mut s), ["header", "checked"]);
+    assert_eq!(shown(&mut s), ["meta", "checked"]);
 }
 
 #[test]
-fn the_header_opens_on_the_level_hash() {
+fn the_meta_opens_on_the_level_hash() {
     let (_dir, mut s) = setup();
     right(&mut s, "a.ff");
-    s.push_path("header");
+    s.push_path("meta");
     let r = rows(&mut s);
     assert_eq!(r.len(), 1);
     let hash = ff::FfDoc::new(budget()).hash_hex(&[]).unwrap();
     assert_eq!(r[0], format!("sha256: {hash}"));
     s.pop_path();
-    assert_eq!(shown(&mut s), ["header", "budget:"]);
+    assert_eq!(shown(&mut s), ["meta", "budget:"]);
 }
 
 #[test]
@@ -407,7 +410,7 @@ fn ctrl_a_after_the_last_column_with_a_colon_makes_a_new_column() {
     assert!(s.commit_edit("<input><srcins=6></input>", "C:"));
     let saved = reopen(&dir, "a.ff");
     assert_eq!(saved.children[0].children[2].content, "C:");
-    assert_eq!(shown(&mut s), ["header", "A:", "B:", "C:"]);
+    assert_eq!(shown(&mut s), ["meta", "A:", "B:", "C:"]);
     assert!(matches!(s.fetch()[3], FfonElement::Obj(_)), "a branch");
 }
 
@@ -480,11 +483,11 @@ fn what_a_spreadsheet_does_not_know_survives_an_edit() {
 }
 
 #[test]
-fn the_header_is_neither_edited_nor_added_to() {
+fn the_meta_is_neither_edited_nor_added_to() {
     let (dir, mut s) = setup();
     let before = std::fs::read(dir.path().join("a.ff")).unwrap();
     right(&mut s, "a.ff");
-    s.push_path("header");
+    s.push_path("meta");
     assert!(!s.commit_edit("", "x"));
     assert_eq!(std::fs::read(dir.path().join("a.ff")).unwrap(), before);
 }
@@ -502,7 +505,7 @@ fn add_comment_puts_the_cursor_in_a_new_comment() {
     assert_eq!(saved.children[0].children[0].children[2].children.len(), 1);
     let p = s.poll();
     // sub is row 0, a.ff row 1. Inside the file every level starts with its
-    // header: sheet 0 is row 1, column A row 1, Food row 3, the comment row 1.
+    // meta: sheet 0 is row 1, column A row 1, Food row 3, the comment row 1.
     assert_eq!(
         p.navigation_request,
         Some(NavigationRequest::SelectPath(vec![1, 1, 1, 3, 1]))
@@ -582,7 +585,7 @@ fn the_grid_opens_on_the_list_cell_and_enter_comes_back_to_it() {
     assert_eq!(
         p.navigation_request,
         Some(NavigationRequest::SelectPath(vec![1, 1, 2, 2])),
-        "900, row 2 under the header"
+        "900, row 2 under the meta"
     );
     assert!(p.needs_refresh);
     s.leave_dashboard();
@@ -590,7 +593,7 @@ fn the_grid_opens_on_the_list_cell_and_enter_comes_back_to_it() {
 }
 
 #[test]
-fn a_header_under_the_cursor_counts_as_the_first() {
+fn a_meta_under_the_cursor_counts_as_the_first() {
     let (_dir, mut s) = setup();
     into_column(&mut s, "A:");
     s.set_dashboard_entry(&[1, 1, 1, 0]);
@@ -663,7 +666,7 @@ fn enter_in_the_grid_shows_in_the_list_the_cells_it_made() {
     }
     press(&mut s, Keysym::Enter);
     s.leave_dashboard();
-    assert_eq!(rows(&mut s).len(), 6, "the header and A1 to A5");
+    assert_eq!(rows(&mut s).len(), 6, "the meta and A1 to A5");
 }
 
 #[test]
@@ -701,12 +704,12 @@ fn an_office_file_shows_as_a_tree_and_every_edit_is_refused() {
     let (dir, mut s) = office();
     let before = std::fs::read(dir.path().join("budget.xlsx")).unwrap();
     right(&mut s, "budget.xlsx");
-    assert_eq!(shown(&mut s), ["header", "budget:", "notes:"]);
+    assert_eq!(shown(&mut s), ["meta", "budget:", "notes:"]);
     right(&mut s, "budget:");
     right(&mut s, "B:");
     assert_eq!(
         shown(&mut s),
-        ["header", "Amount", "900", "250.5", "=SUM(B2:B3)", "900"]
+        ["meta", "Amount", "900", "250.5", "=SUM(B2:B3)", "900"]
     );
 
     let b2 = row(&mut s, "Amount");
@@ -771,7 +774,7 @@ fn the_grid_opens_on_an_office_file_and_enter_adds_nothing() {
     assert_eq!(
         s.poll().navigation_request,
         Some(NavigationRequest::SelectPath(vec![0, 1, 1, 5])),
-        "A5, the last cell there is, under the header"
+        "A5, the last cell there is, under the meta"
     );
     assert_eq!(
         std::fs::read(dir.path().join("budget.xlsx")).unwrap(),

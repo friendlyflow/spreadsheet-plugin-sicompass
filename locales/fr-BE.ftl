@@ -9,7 +9,7 @@ spreadsheet-setting-path = chemin des tableurs
 
 spreadsheet-sheet-default = feuille 1
 
-spreadsheet-ff-header = en-tête
+spreadsheet-ff-meta = méta
 spreadsheet-ff-sha256 = sha256 : { $hash }
 
 spreadsheet-folder-missing = le dossier { $path } ne peut pas être lu : { $err }
@@ -54,7 +54,7 @@ spreadsheet-op-trash = supprimer { $file }
 spreadsheet-op-add-comment = ajouter un commentaire
 spreadsheet-op-remove-comment = supprimer le commentaire
 
-spreadsheet-tutorial = Tableur, depuis le Store : il parcourt vos dossiers comme l'éditeur de texte, à partir du réglage chemin des tableurs (votre dossier personnel au départ), et ne liste que les dossiers et les tableurs. Ctrl+A ou Ctrl+I et un nom : un nouveau tableur, nom.ff, avec une feuille. Un nom qui se termine par deux-points crée un dossier. i renomme, et Ctrl+D met un fichier à la corbeille. Droite ouvre un tableur comme un arbre, comme un fichier .ff dans l'éditeur de texte : chaque niveau commence par un en-tête, puis viennent les feuilles, dans une feuille les colonnes A:, B: et ainsi de suite, et dans une colonne ses cellules de haut en bas.
+spreadsheet-tutorial = Tableur, depuis le Store : il parcourt vos dossiers comme l'éditeur de texte, à partir du réglage chemin des tableurs (votre dossier personnel au départ), et ne liste que les dossiers et les tableurs. Ctrl+A ou Ctrl+I et un nom : un nouveau tableur, nom.ff, avec une feuille. Un nom qui se termine par deux-points crée un dossier. i renomme, et Ctrl+D met un fichier à la corbeille. Droite ouvre un tableur comme un arbre, comme un fichier .ff dans l'éditeur de texte : chaque niveau a un méta, une première ligne que m affiche et masque, puis viennent les feuilles, dans une feuille les colonnes A:, B: et ainsi de suite, et dans une colonne ses cellules de haut en bas.
 spreadsheet-tutorial-2 = i modifie une cellule, et une formule se tape comme du texte, par exemple =SUM(B1:B3). Ctrl+I et Ctrl+A insèrent avant ou après la ligne où vous êtes, et Ctrl+D la supprime, à chaque niveau, donc cellules, colonnes et feuilles de la même façon. Dans la liste des commandes, ajouter un commentaire donne un commentaire à une cellule et vous place dedans, pour que i l'écrive. Une cellule avec un commentaire s'ouvre avec Droite, et supprimer le commentaire l'enlève. Ctrl+Z annule chacune de ces actions.
 spreadsheet-tutorial-3 = d : la grille, la feuille dessinée en cellules avec leurs valeurs, ouverte sur la cellule où vous êtes. Les flèches, ou h, j, k et l, déplacent et disent chaque cellule avec sa valeur, sa formule et son commentaire. Début et Fin vont à la première et à la dernière colonne, Ctrl+Début à A1, Page précédente et Page suivante d'un écran à la fois. Entrée revient à la liste sur cette cellule, prête pour i, et crée des cellules vides jusqu'à elle si elle était après la fin. Échap revient aussi, à la cellule la plus proche qui existe.
 spreadsheet-tutorial-4 = Une formule commence par =. Elle connaît + - * / ^ et %, les comparaisons, & pour joindre du texte, les plages comme A1:B3, et SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND, ABS et IF. Une erreur s'affiche comme un code tel que #DIV/0! ou #NAME?. Les fichiers .ods, .xlsx et .xls s'ouvrent aussi, en lecture seule, et la commande enregistrer en .ff écrit à côté une copie que vous pouvez modifier.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The first row of every level inside a spreadsheet is its meta now (it was called header). It is hidden until you press `m`, and `m` hides it again, also from inside it.
+
 ## 0.1.0
 
 - A spreadsheet for sicompass. It walks your folders like the text editor, from the spreadsheet path setting (your home folder at first), and lists folders and spreadsheets: `.ff`, `.ods`, `.xlsx` and `.xls`.
